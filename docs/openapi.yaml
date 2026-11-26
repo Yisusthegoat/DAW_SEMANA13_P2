@@ -1,0 +1,5421 @@
+openapi: 3.0.3
+info:
+  title: UNCP · Biblioteca y TecnoMarket
+  version: 1.0.0
+  description: Práctica grupal Semana 13. API de demostración local.
+paths:
+  /api/autores/:
+    get:
+      operationId: autores_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Qué campo usar para ordenar los resultados.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - Biblioteca · Catálogos
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAutorList'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    count: 123
+                    next: http://api.example.org/accounts/?page=4
+                    previous: http://api.example.org/accounts/?page=2
+                    results:
+                    - id: 1
+                      nombre: ejemplo
+                      nacionalidad: ejemplo
+                      biografia: ejemplo
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+    post:
+      operationId: autores_create
+      tags:
+      - Biblioteca · Catálogos
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Autor'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  nombre: ejemplo
+                  nacionalidad: ejemplo
+                  biografia: ejemplo
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Autor'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  nombre: ejemplo
+                  nacionalidad: ejemplo
+                  biografia: ejemplo
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Autor'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  nombre: ejemplo
+                  nacionalidad: ejemplo
+                  biografia: ejemplo
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Autor'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    nombre: ejemplo
+                    nacionalidad: ejemplo
+                    biografia: ejemplo
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/autores/{id}/:
+    get:
+      operationId: autores_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este autor.
+        required: true
+      tags:
+      - Biblioteca · Catálogos
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Autor'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    nombre: ejemplo
+                    nacionalidad: ejemplo
+                    biografia: ejemplo
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+    put:
+      operationId: autores_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este autor.
+        required: true
+      tags:
+      - Biblioteca · Catálogos
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Autor'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  nombre: ejemplo
+                  nacionalidad: ejemplo
+                  biografia: ejemplo
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Autor'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  nombre: ejemplo
+                  nacionalidad: ejemplo
+                  biografia: ejemplo
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Autor'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  nombre: ejemplo
+                  nacionalidad: ejemplo
+                  biografia: ejemplo
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Autor'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    nombre: ejemplo
+                    nacionalidad: ejemplo
+                    biografia: ejemplo
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+    patch:
+      operationId: autores_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este autor.
+        required: true
+      tags:
+      - Biblioteca · Catálogos
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAutor'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  nombre: ejemplo
+                  nacionalidad: ejemplo
+                  biografia: ejemplo
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAutor'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  nombre: ejemplo
+                  nacionalidad: ejemplo
+                  biografia: ejemplo
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAutor'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  nombre: ejemplo
+                  nacionalidad: ejemplo
+                  biografia: ejemplo
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Autor'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    nombre: ejemplo
+                    nacionalidad: ejemplo
+                    biografia: ejemplo
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+    delete:
+      operationId: autores_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este autor.
+        required: true
+      tags:
+      - Biblioteca · Catálogos
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/carrito/:
+    get:
+      operationId: carrito_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Qué campo usar para ordenar los resultados.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - E-commerce · Carrito
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCarritoList'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    count: 123
+                    next: http://api.example.org/accounts/?page=4
+                    previous: http://api.example.org/accounts/?page=2
+                    results:
+                    - id: 1
+                      usuario: 1
+                      items:
+                      - null
+                      cupon: 1
+                      subtotal: '100.00'
+                      impuestos: '100.00'
+                      total: '100.00'
+                      total_con_descuento: '100.00'
+                      cantidad_items: 1
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/carrito/actualizar/:
+    post:
+      operationId: carrito_actualizar_create
+      tags:
+      - E-commerce · Carrito
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CartInput'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  producto: 1
+                  cantidad: 1
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CartInput'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  producto: 1
+                  cantidad: 1
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CartInput'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  producto: 1
+                  cantidad: 1
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Carrito'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    usuario: 1
+                    items:
+                    - producto: 1
+                      nombre: ejemplo
+                      cantidad: 1
+                      precio_unitario: '100.00'
+                    cupon: 1
+                    subtotal: '100.00'
+                    impuestos: '100.00'
+                    total: '100.00'
+                    total_con_descuento: '100.00'
+                    cantidad_items: 1
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/carrito/agregar/:
+    post:
+      operationId: carrito_agregar_create
+      tags:
+      - E-commerce · Carrito
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CartInput'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  producto: 1
+                  cantidad: 1
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CartInput'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  producto: 1
+                  cantidad: 1
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CartInput'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  producto: 1
+                  cantidad: 1
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Carrito'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    usuario: 1
+                    items:
+                    - producto: 1
+                      nombre: ejemplo
+                      cantidad: 1
+                      precio_unitario: '100.00'
+                    cupon: 1
+                    subtotal: '100.00'
+                    impuestos: '100.00'
+                    total: '100.00'
+                    total_con_descuento: '100.00'
+                    cantidad_items: 1
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/carrito/checkout/:
+    post:
+      operationId: carrito_checkout_create
+      tags:
+      - E-commerce · Carrito
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Checkout'
+            examples:
+              Checkout:
+                value:
+                  direccion_envio: Av. Real 123, Huancayo
+                  metodo_pago: simulado
+                  idempotency_key: mi-compra-001
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Checkout'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  direccion_envio: ejemplo
+                  metodo_pago: simulado
+                  idempotency_key: ejemplo
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Checkout'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  direccion_envio: ejemplo
+                  metodo_pago: simulado
+                  idempotency_key: ejemplo
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Orden'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    usuario: 1
+                    items:
+                    - producto: 1
+                      vendedor: 1
+                      nombre: ejemplo
+                      sku: ejemplo
+                      precio_unitario: '100.00'
+                      cantidad: 1
+                    direccion_envio: ejemplo
+                    metodo_pago: simulado
+                    estado: pendiente
+                    subtotal: '100.00'
+                    impuestos: '100.00'
+                    descuento_cupon: '100.00'
+                    total: '100.00'
+                    fecha_creacion: '2026-11-26T10:00:00-05:00'
+                    numero_seguimiento: ejemplo
+                    tiempo_estimado_entrega: {}
+          description: ''
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Orden'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    usuario: 1
+                    items:
+                    - producto: 1
+                      vendedor: 1
+                      nombre: ejemplo
+                      sku: ejemplo
+                      precio_unitario: '100.00'
+                      cantidad: 1
+                    direccion_envio: ejemplo
+                    metodo_pago: simulado
+                    estado: pendiente
+                    subtotal: '100.00'
+                    impuestos: '100.00'
+                    descuento_cupon: '100.00'
+                    total: '100.00'
+                    fecha_creacion: '2026-11-26T10:00:00-05:00'
+                    numero_seguimiento: ejemplo
+                    tiempo_estimado_entrega: {}
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/carrito/cupon/:
+    post:
+      operationId: carrito_cupon_create
+      tags:
+      - E-commerce · Carrito
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CouponInput'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  codigo: ejemplo
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CouponInput'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  codigo: ejemplo
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CouponInput'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  codigo: ejemplo
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Carrito'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    usuario: 1
+                    items:
+                    - producto: 1
+                      nombre: ejemplo
+                      cantidad: 1
+                      precio_unitario: '100.00'
+                    cupon: 1
+                    subtotal: '100.00'
+                    impuestos: '100.00'
+                    total: '100.00'
+                    total_con_descuento: '100.00'
+                    cantidad_items: 1
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/carrito/eliminar/:
+    post:
+      operationId: carrito_eliminar_create
+      tags:
+      - E-commerce · Carrito
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CartInput'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  producto: 1
+                  cantidad: 1
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CartInput'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  producto: 1
+                  cantidad: 1
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CartInput'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  producto: 1
+                  cantidad: 1
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Carrito'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    usuario: 1
+                    items:
+                    - producto: 1
+                      nombre: ejemplo
+                      cantidad: 1
+                      precio_unitario: '100.00'
+                    cupon: 1
+                    subtotal: '100.00'
+                    impuestos: '100.00'
+                    total: '100.00'
+                    total_con_descuento: '100.00'
+                    cantidad_items: 1
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/carrito/vaciar/:
+    post:
+      operationId: carrito_vaciar_create
+      tags:
+      - E-commerce · Carrito
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Carrito'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    usuario: 1
+                    items:
+                    - producto: 1
+                      nombre: ejemplo
+                      cantidad: 1
+                      precio_unitario: '100.00'
+                    cupon: 1
+                    subtotal: '100.00'
+                    impuestos: '100.00'
+                    total: '100.00'
+                    total_con_descuento: '100.00'
+                    cantidad_items: 1
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/categorias-biblioteca/:
+    get:
+      operationId: categorias_biblioteca_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Qué campo usar para ordenar los resultados.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - Biblioteca · Catálogos
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCategoriaList'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    count: 123
+                    next: http://api.example.org/accounts/?page=4
+                    previous: http://api.example.org/accounts/?page=2
+                    results:
+                    - id: 1
+                      nombre: ejemplo
+                      slug: ejemplo
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+    post:
+      operationId: categorias_biblioteca_create
+      tags:
+      - Biblioteca · Catálogos
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Categoria'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  nombre: ejemplo
+                  slug: ejemplo
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Categoria'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  nombre: ejemplo
+                  slug: ejemplo
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Categoria'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  nombre: ejemplo
+                  slug: ejemplo
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Categoria'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    nombre: ejemplo
+                    slug: ejemplo
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/categorias-biblioteca/{id}/:
+    get:
+      operationId: categorias_biblioteca_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este categoria.
+        required: true
+      tags:
+      - Biblioteca · Catálogos
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Categoria'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    nombre: ejemplo
+                    slug: ejemplo
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+    put:
+      operationId: categorias_biblioteca_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este categoria.
+        required: true
+      tags:
+      - Biblioteca · Catálogos
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Categoria'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  nombre: ejemplo
+                  slug: ejemplo
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Categoria'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  nombre: ejemplo
+                  slug: ejemplo
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Categoria'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  nombre: ejemplo
+                  slug: ejemplo
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Categoria'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    nombre: ejemplo
+                    slug: ejemplo
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+    patch:
+      operationId: categorias_biblioteca_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este categoria.
+        required: true
+      tags:
+      - Biblioteca · Catálogos
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCategoria'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  nombre: ejemplo
+                  slug: ejemplo
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCategoria'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  nombre: ejemplo
+                  slug: ejemplo
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCategoria'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  nombre: ejemplo
+                  slug: ejemplo
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Categoria'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    nombre: ejemplo
+                    slug: ejemplo
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+    delete:
+      operationId: categorias_biblioteca_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este categoria.
+        required: true
+      tags:
+      - Biblioteca · Catálogos
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/categorias-productos/:
+    get:
+      operationId: categorias_productos_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Qué campo usar para ordenar los resultados.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - E-commerce · Catálogos
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCategoriaProductoList'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    count: 123
+                    next: http://api.example.org/accounts/?page=4
+                    previous: http://api.example.org/accounts/?page=2
+                    results:
+                    - id: 1
+                      nombre: ejemplo
+                      slug: ejemplo
+                      descripcion: ejemplo
+                      imagen: ejemplo
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/categorias-productos/{id}/:
+    get:
+      operationId: categorias_productos_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este categoria.
+        required: true
+      tags:
+      - E-commerce · Catálogos
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoriaProducto'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    nombre: ejemplo
+                    slug: ejemplo
+                    descripcion: ejemplo
+                    imagen: ejemplo
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/libros/:
+    get:
+      operationId: libros_list
+      parameters:
+      - in: query
+        name: anio__gte
+        schema:
+          type: integer
+      - in: query
+        name: categoria
+        schema:
+          type: string
+      - in: query
+        name: disponible
+        schema:
+          type: boolean
+      - name: ordering
+        required: false
+        in: query
+        description: Qué campo usar para ordenar los resultados.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - Biblioteca · Libros
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedLibroList'
+              examples:
+                Libro:
+                  value:
+                    count: 123
+                    next: http://api.example.org/accounts/?page=4
+                    previous: http://api.example.org/accounts/?page=2
+                    results:
+                    - isbn: '9780132350884'
+                      titulo: Código limpio
+                      autor_id: 1
+                      editorial: Pearson
+                      anio: 2024
+                      categoria_id: 1
+                      stock: 5
+                      estante: A-01
+                      piso: 1
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+    post:
+      operationId: libros_create
+      tags:
+      - Biblioteca · Libros
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Libro'
+            examples:
+              Libro:
+                value:
+                  isbn: '9780132350884'
+                  titulo: Código limpio
+                  autor_id: 1
+                  editorial: Pearson
+                  anio: 2024
+                  categoria_id: 1
+                  stock: 5
+                  estante: A-01
+                  piso: 1
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Libro'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  url: http://127.0.0.1:8000/api/
+                  isbn: ejemplo
+                  titulo: ejemplo
+                  autor:
+                    id: 1
+                    nombre: ejemplo
+                    nacionalidad: ejemplo
+                    biografia: ejemplo
+                  autor_id: 1
+                  editorial: ejemplo
+                  anio: 1000
+                  categoria:
+                    id: 1
+                    nombre: ejemplo
+                    slug: ejemplo
+                  categoria_id: 1
+                  stock: 1
+                  estante: ejemplo
+                  piso: 1
+                  disponible: true
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Libro'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  url: http://127.0.0.1:8000/api/
+                  isbn: ejemplo
+                  titulo: ejemplo
+                  autor:
+                    id: 1
+                    nombre: ejemplo
+                    nacionalidad: ejemplo
+                    biografia: ejemplo
+                  autor_id: 1
+                  editorial: ejemplo
+                  anio: 1000
+                  categoria:
+                    id: 1
+                    nombre: ejemplo
+                    slug: ejemplo
+                  categoria_id: 1
+                  stock: 1
+                  estante: ejemplo
+                  piso: 1
+                  disponible: true
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Libro'
+              examples:
+                Libro:
+                  value:
+                    isbn: '9780132350884'
+                    titulo: Código limpio
+                    autor_id: 1
+                    editorial: Pearson
+                    anio: 2024
+                    categoria_id: 1
+                    stock: 5
+                    estante: A-01
+                    piso: 1
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/libros/{id}/:
+    get:
+      operationId: libros_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este libro.
+        required: true
+      tags:
+      - Biblioteca · Libros
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Libro'
+              examples:
+                Libro:
+                  value:
+                    isbn: '9780132350884'
+                    titulo: Código limpio
+                    autor_id: 1
+                    editorial: Pearson
+                    anio: 2024
+                    categoria_id: 1
+                    stock: 5
+                    estante: A-01
+                    piso: 1
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+    put:
+      operationId: libros_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este libro.
+        required: true
+      tags:
+      - Biblioteca · Libros
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Libro'
+            examples:
+              Libro:
+                value:
+                  isbn: '9780132350884'
+                  titulo: Código limpio
+                  autor_id: 1
+                  editorial: Pearson
+                  anio: 2024
+                  categoria_id: 1
+                  stock: 5
+                  estante: A-01
+                  piso: 1
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Libro'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  url: http://127.0.0.1:8000/api/
+                  isbn: ejemplo
+                  titulo: ejemplo
+                  autor:
+                    id: 1
+                    nombre: ejemplo
+                    nacionalidad: ejemplo
+                    biografia: ejemplo
+                  autor_id: 1
+                  editorial: ejemplo
+                  anio: 1000
+                  categoria:
+                    id: 1
+                    nombre: ejemplo
+                    slug: ejemplo
+                  categoria_id: 1
+                  stock: 1
+                  estante: ejemplo
+                  piso: 1
+                  disponible: true
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Libro'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  url: http://127.0.0.1:8000/api/
+                  isbn: ejemplo
+                  titulo: ejemplo
+                  autor:
+                    id: 1
+                    nombre: ejemplo
+                    nacionalidad: ejemplo
+                    biografia: ejemplo
+                  autor_id: 1
+                  editorial: ejemplo
+                  anio: 1000
+                  categoria:
+                    id: 1
+                    nombre: ejemplo
+                    slug: ejemplo
+                  categoria_id: 1
+                  stock: 1
+                  estante: ejemplo
+                  piso: 1
+                  disponible: true
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Libro'
+              examples:
+                Libro:
+                  value:
+                    isbn: '9780132350884'
+                    titulo: Código limpio
+                    autor_id: 1
+                    editorial: Pearson
+                    anio: 2024
+                    categoria_id: 1
+                    stock: 5
+                    estante: A-01
+                    piso: 1
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+    patch:
+      operationId: libros_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este libro.
+        required: true
+      tags:
+      - Biblioteca · Libros
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedLibro'
+            examples:
+              Libro:
+                value:
+                  isbn: '9780132350884'
+                  titulo: Código limpio
+                  autor_id: 1
+                  editorial: Pearson
+                  anio: 2024
+                  categoria_id: 1
+                  stock: 5
+                  estante: A-01
+                  piso: 1
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedLibro'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  url: http://127.0.0.1:8000/api/
+                  isbn: ejemplo
+                  titulo: ejemplo
+                  autor:
+                    id: 1
+                    nombre: ejemplo
+                    nacionalidad: ejemplo
+                    biografia: ejemplo
+                  autor_id: 1
+                  editorial: ejemplo
+                  anio: 1000
+                  categoria:
+                    id: 1
+                    nombre: ejemplo
+                    slug: ejemplo
+                  categoria_id: 1
+                  stock: 1
+                  estante: ejemplo
+                  piso: 1
+                  disponible: true
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedLibro'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  url: http://127.0.0.1:8000/api/
+                  isbn: ejemplo
+                  titulo: ejemplo
+                  autor:
+                    id: 1
+                    nombre: ejemplo
+                    nacionalidad: ejemplo
+                    biografia: ejemplo
+                  autor_id: 1
+                  editorial: ejemplo
+                  anio: 1000
+                  categoria:
+                    id: 1
+                    nombre: ejemplo
+                    slug: ejemplo
+                  categoria_id: 1
+                  stock: 1
+                  estante: ejemplo
+                  piso: 1
+                  disponible: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Libro'
+              examples:
+                Libro:
+                  value:
+                    isbn: '9780132350884'
+                    titulo: Código limpio
+                    autor_id: 1
+                    editorial: Pearson
+                    anio: 2024
+                    categoria_id: 1
+                    stock: 5
+                    estante: A-01
+                    piso: 1
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+    delete:
+      operationId: libros_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este libro.
+        required: true
+      tags:
+      - Biblioteca · Libros
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/ordenes/:
+    get:
+      operationId: ordenes_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Qué campo usar para ordenar los resultados.
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - E-commerce · Órdenes
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedOrdenList'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    count: 123
+                    next: http://api.example.org/accounts/?offset=400&limit=100
+                    previous: http://api.example.org/accounts/?offset=200&limit=100
+                    results:
+                    - id: 1
+                      usuario: 1
+                      items:
+                      - null
+                      direccion_envio: ejemplo
+                      metodo_pago: null
+                      estado: null
+                      subtotal: '100.00'
+                      impuestos: '100.00'
+                      descuento_cupon: '100.00'
+                      total: '100.00'
+                      fecha_creacion: '2026-11-26T10:00:00-05:00'
+                      numero_seguimiento: ejemplo
+                      tiempo_estimado_entrega: {}
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+    post:
+      operationId: ordenes_create
+      tags:
+      - E-commerce · Órdenes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Checkout'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  direccion_envio: ejemplo
+                  metodo_pago: simulado
+                  idempotency_key: ejemplo
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Checkout'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  direccion_envio: ejemplo
+                  metodo_pago: simulado
+                  idempotency_key: ejemplo
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Checkout'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  direccion_envio: ejemplo
+                  metodo_pago: simulado
+                  idempotency_key: ejemplo
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Orden'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    usuario: 1
+                    items:
+                    - producto: 1
+                      vendedor: 1
+                      nombre: ejemplo
+                      sku: ejemplo
+                      precio_unitario: '100.00'
+                      cantidad: 1
+                    direccion_envio: ejemplo
+                    metodo_pago: simulado
+                    estado: pendiente
+                    subtotal: '100.00'
+                    impuestos: '100.00'
+                    descuento_cupon: '100.00'
+                    total: '100.00'
+                    fecha_creacion: '2026-11-26T10:00:00-05:00'
+                    numero_seguimiento: ejemplo
+                    tiempo_estimado_entrega: {}
+          description: ''
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Orden'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    usuario: 1
+                    items:
+                    - producto: 1
+                      vendedor: 1
+                      nombre: ejemplo
+                      sku: ejemplo
+                      precio_unitario: '100.00'
+                      cantidad: 1
+                    direccion_envio: ejemplo
+                    metodo_pago: simulado
+                    estado: pendiente
+                    subtotal: '100.00'
+                    impuestos: '100.00'
+                    descuento_cupon: '100.00'
+                    total: '100.00'
+                    fecha_creacion: '2026-11-26T10:00:00-05:00'
+                    numero_seguimiento: ejemplo
+                    tiempo_estimado_entrega: {}
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/ordenes/{id}/:
+    get:
+      operationId: ordenes_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este orden.
+        required: true
+      tags:
+      - E-commerce · Órdenes
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Orden'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    usuario: 1
+                    items:
+                    - producto: 1
+                      vendedor: 1
+                      nombre: ejemplo
+                      sku: ejemplo
+                      precio_unitario: '100.00'
+                      cantidad: 1
+                    direccion_envio: ejemplo
+                    metodo_pago: simulado
+                    estado: pendiente
+                    subtotal: '100.00'
+                    impuestos: '100.00'
+                    descuento_cupon: '100.00'
+                    total: '100.00'
+                    fecha_creacion: '2026-11-26T10:00:00-05:00'
+                    numero_seguimiento: ejemplo
+                    tiempo_estimado_entrega: {}
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+    patch:
+      operationId: ordenes_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este orden.
+        required: true
+      tags:
+      - E-commerce · Órdenes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedEstado'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  estado: pagada
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedEstado'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  estado: pagada
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedEstado'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  estado: pagada
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Orden'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    usuario: 1
+                    items:
+                    - producto: 1
+                      vendedor: 1
+                      nombre: ejemplo
+                      sku: ejemplo
+                      precio_unitario: '100.00'
+                      cantidad: 1
+                    direccion_envio: ejemplo
+                    metodo_pago: simulado
+                    estado: pendiente
+                    subtotal: '100.00'
+                    impuestos: '100.00'
+                    descuento_cupon: '100.00'
+                    total: '100.00'
+                    fecha_creacion: '2026-11-26T10:00:00-05:00'
+                    numero_seguimiento: ejemplo
+                    tiempo_estimado_entrega: {}
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/ordenes/{id}/cancelar/:
+    post:
+      operationId: ordenes_cancelar_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este orden.
+        required: true
+      tags:
+      - E-commerce · Órdenes
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Orden'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    usuario: 1
+                    items:
+                    - producto: 1
+                      vendedor: 1
+                      nombre: ejemplo
+                      sku: ejemplo
+                      precio_unitario: '100.00'
+                      cantidad: 1
+                    direccion_envio: ejemplo
+                    metodo_pago: simulado
+                    estado: pendiente
+                    subtotal: '100.00'
+                    impuestos: '100.00'
+                    descuento_cupon: '100.00'
+                    total: '100.00'
+                    fecha_creacion: '2026-11-26T10:00:00-05:00'
+                    numero_seguimiento: ejemplo
+                    tiempo_estimado_entrega: {}
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/ordenes/mis-ordenes/:
+    get:
+      operationId: ordenes_mis_ordenes_retrieve
+      tags:
+      - E-commerce · Órdenes
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Orden'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    usuario: 1
+                    items:
+                    - producto: 1
+                      vendedor: 1
+                      nombre: ejemplo
+                      sku: ejemplo
+                      precio_unitario: '100.00'
+                      cantidad: 1
+                    direccion_envio: ejemplo
+                    metodo_pago: simulado
+                    estado: pendiente
+                    subtotal: '100.00'
+                    impuestos: '100.00'
+                    descuento_cupon: '100.00'
+                    total: '100.00'
+                    fecha_creacion: '2026-11-26T10:00:00-05:00'
+                    numero_seguimiento: ejemplo
+                    tiempo_estimado_entrega: {}
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/prestamos/:
+    get:
+      operationId: prestamos_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Qué campo usar para ordenar los resultados.
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - Biblioteca · Préstamos
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPrestamoList'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    count: 123
+                    next: http://api.example.org/accounts/?offset=400&limit=100
+                    previous: http://api.example.org/accounts/?offset=200&limit=100
+                    results:
+                    - id: 1
+                      usuario: 1
+                      libro: 1
+                      fecha_prestamo: '2026-12-20'
+                      fecha_devolucion: '2026-12-20'
+                      devuelto_el: '2026-12-20'
+                      estado: ejemplo
+                      dias_restantes: 1
+                      multa: '100.00'
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+    post:
+      operationId: prestamos_create
+      tags:
+      - Biblioteca · Préstamos
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Prestamo'
+            examples:
+              RegistrarPréstamo:
+                value:
+                  usuario: 3
+                  libro: 1
+                  fecha_devolucion: '2026-12-20'
+                summary: Registrar préstamo
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Prestamo'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  usuario: 1
+                  libro: 1
+                  fecha_prestamo: '2026-12-20'
+                  fecha_devolucion: '2026-12-20'
+                  devuelto_el: '2026-12-20'
+                  estado: ejemplo
+                  dias_restantes: 1
+                  multa: '100.00'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Prestamo'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  usuario: 1
+                  libro: 1
+                  fecha_prestamo: '2026-12-20'
+                  fecha_devolucion: '2026-12-20'
+                  devuelto_el: '2026-12-20'
+                  estado: ejemplo
+                  dias_restantes: 1
+                  multa: '100.00'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Prestamo'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    usuario: 1
+                    libro: 1
+                    fecha_prestamo: '2026-12-20'
+                    fecha_devolucion: '2026-12-20'
+                    devuelto_el: '2026-12-20'
+                    estado: ejemplo
+                    dias_restantes: 1
+                    multa: '100.00'
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/prestamos/{id}/:
+    get:
+      operationId: prestamos_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este prestamo.
+        required: true
+      tags:
+      - Biblioteca · Préstamos
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Prestamo'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    usuario: 1
+                    libro: 1
+                    fecha_prestamo: '2026-12-20'
+                    fecha_devolucion: '2026-12-20'
+                    devuelto_el: '2026-12-20'
+                    estado: ejemplo
+                    dias_restantes: 1
+                    multa: '100.00'
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/prestamos/{id}/devolver/:
+    post:
+      operationId: prestamos_devolver_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este prestamo.
+        required: true
+      tags:
+      - Biblioteca · Préstamos
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Prestamo'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    usuario: 1
+                    libro: 1
+                    fecha_prestamo: '2026-12-20'
+                    fecha_devolucion: '2026-12-20'
+                    devuelto_el: '2026-12-20'
+                    estado: ejemplo
+                    dias_restantes: 1
+                    multa: '100.00'
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/prestamos/vencidos/:
+    get:
+      operationId: prestamos_vencidos_retrieve
+      tags:
+      - Biblioteca · Préstamos
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Prestamo'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    usuario: 1
+                    libro: 1
+                    fecha_prestamo: '2026-12-20'
+                    fecha_devolucion: '2026-12-20'
+                    devuelto_el: '2026-12-20'
+                    estado: ejemplo
+                    dias_restantes: 1
+                    multa: '100.00'
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/productos/:
+    get:
+      operationId: productos_list
+      parameters:
+      - in: query
+        name: categoria
+        schema:
+          type: string
+      - in: query
+        name: disponible
+        schema:
+          type: boolean
+      - in: query
+        name: marca
+        schema:
+          type: string
+      - name: ordering
+        required: false
+        in: query
+        description: Qué campo usar para ordenar los resultados.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - in: query
+        name: precio_max
+        schema:
+          type: number
+      - in: query
+        name: precio_min
+        schema:
+          type: number
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - E-commerce · Productos
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedProductoList'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    count: 123
+                    next: http://api.example.org/accounts/?page=4
+                    previous: http://api.example.org/accounts/?page=2
+                    results:
+                    - id: 1
+                      url: http://127.0.0.1:8000/api/
+                      sku: ejemplo
+                      nombre: ejemplo
+                      descripcion: ejemplo
+                      marca: ejemplo
+                      categoria: null
+                      categoria_id: 1
+                      precio: '100.00'
+                      stock: 1
+                      imagenes:
+                      - null
+                      especificaciones: ejemplo
+                      descuento: '100.00'
+                      fecha_creacion: '2026-11-26T10:00:00-05:00'
+                      vendedor: http://127.0.0.1:8000/api/
+                      vendedor_id: 1
+                      resenas:
+                      - null
+                      precio_con_descuento: '100.00'
+                      rating_promedio: '100.00'
+                      disponible: true
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+    post:
+      operationId: productos_create
+      tags:
+      - E-commerce · Productos
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Producto'
+            examples:
+              Producto:
+                value:
+                  sku: DEMO-NEW
+                  nombre: Dell Inspiron
+                  descripcion: Laptop de trabajo
+                  marca: Dell
+                  categoria_id: 1
+                  vendedor_id: 1
+                  precio: '2500.00'
+                  stock: 10
+                  descuento: '10.00'
+                  especificaciones:
+                    RAM: 16 GB
+                  imagenes: []
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Producto'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  url: http://127.0.0.1:8000/api/
+                  sku: ejemplo
+                  nombre: ejemplo
+                  descripcion: ejemplo
+                  marca: ejemplo
+                  categoria:
+                    id: 1
+                    nombre: ejemplo
+                    slug: ejemplo
+                    descripcion: ejemplo
+                    imagen: ejemplo
+                  categoria_id: 1
+                  precio: '100.00'
+                  stock: 1
+                  imagenes:
+                  - url: http://127.0.0.1:8000/api/
+                    descripcion: ejemplo
+                  especificaciones: ejemplo
+                  descuento: '100.00'
+                  fecha_creacion: '2026-11-26T10:00:00-05:00'
+                  vendedor: http://127.0.0.1:8000/api/
+                  vendedor_id: 1
+                  resenas:
+                  - http://127.0.0.1:8000/api/
+                  precio_con_descuento: '100.00'
+                  rating_promedio: '100.00'
+                  disponible: true
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Producto'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  url: http://127.0.0.1:8000/api/
+                  sku: ejemplo
+                  nombre: ejemplo
+                  descripcion: ejemplo
+                  marca: ejemplo
+                  categoria:
+                    id: 1
+                    nombre: ejemplo
+                    slug: ejemplo
+                    descripcion: ejemplo
+                    imagen: ejemplo
+                  categoria_id: 1
+                  precio: '100.00'
+                  stock: 1
+                  imagenes:
+                  - url: http://127.0.0.1:8000/api/
+                    descripcion: ejemplo
+                  especificaciones: ejemplo
+                  descuento: '100.00'
+                  fecha_creacion: '2026-11-26T10:00:00-05:00'
+                  vendedor: http://127.0.0.1:8000/api/
+                  vendedor_id: 1
+                  resenas:
+                  - http://127.0.0.1:8000/api/
+                  precio_con_descuento: '100.00'
+                  rating_promedio: '100.00'
+                  disponible: true
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Producto'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    url: http://127.0.0.1:8000/api/
+                    sku: ejemplo
+                    nombre: ejemplo
+                    descripcion: ejemplo
+                    marca: ejemplo
+                    categoria:
+                      id: 1
+                      nombre: ejemplo
+                      slug: ejemplo
+                      descripcion: ejemplo
+                      imagen: ejemplo
+                    categoria_id: 1
+                    precio: '100.00'
+                    stock: 1
+                    imagenes:
+                    - url: http://127.0.0.1:8000/api/
+                      descripcion: ejemplo
+                    especificaciones: ejemplo
+                    descuento: '100.00'
+                    fecha_creacion: '2026-11-26T10:00:00-05:00'
+                    vendedor: http://127.0.0.1:8000/api/
+                    vendedor_id: 1
+                    resenas:
+                    - http://127.0.0.1:8000/api/
+                    precio_con_descuento: '100.00'
+                    rating_promedio: '100.00'
+                    disponible: true
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/productos/{id}/:
+    get:
+      operationId: productos_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este producto.
+        required: true
+      tags:
+      - E-commerce · Productos
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Producto'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    url: http://127.0.0.1:8000/api/
+                    sku: ejemplo
+                    nombre: ejemplo
+                    descripcion: ejemplo
+                    marca: ejemplo
+                    categoria:
+                      id: 1
+                      nombre: ejemplo
+                      slug: ejemplo
+                      descripcion: ejemplo
+                      imagen: ejemplo
+                    categoria_id: 1
+                    precio: '100.00'
+                    stock: 1
+                    imagenes:
+                    - url: http://127.0.0.1:8000/api/
+                      descripcion: ejemplo
+                    especificaciones: ejemplo
+                    descuento: '100.00'
+                    fecha_creacion: '2026-11-26T10:00:00-05:00'
+                    vendedor: http://127.0.0.1:8000/api/
+                    vendedor_id: 1
+                    resenas:
+                    - http://127.0.0.1:8000/api/
+                    precio_con_descuento: '100.00'
+                    rating_promedio: '100.00'
+                    disponible: true
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+    put:
+      operationId: productos_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este producto.
+        required: true
+      tags:
+      - E-commerce · Productos
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Producto'
+            examples:
+              Producto:
+                value:
+                  sku: DEMO-NEW
+                  nombre: Dell Inspiron
+                  descripcion: Laptop de trabajo
+                  marca: Dell
+                  categoria_id: 1
+                  vendedor_id: 1
+                  precio: '2500.00'
+                  stock: 10
+                  descuento: '10.00'
+                  especificaciones:
+                    RAM: 16 GB
+                  imagenes: []
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Producto'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  url: http://127.0.0.1:8000/api/
+                  sku: ejemplo
+                  nombre: ejemplo
+                  descripcion: ejemplo
+                  marca: ejemplo
+                  categoria:
+                    id: 1
+                    nombre: ejemplo
+                    slug: ejemplo
+                    descripcion: ejemplo
+                    imagen: ejemplo
+                  categoria_id: 1
+                  precio: '100.00'
+                  stock: 1
+                  imagenes:
+                  - url: http://127.0.0.1:8000/api/
+                    descripcion: ejemplo
+                  especificaciones: ejemplo
+                  descuento: '100.00'
+                  fecha_creacion: '2026-11-26T10:00:00-05:00'
+                  vendedor: http://127.0.0.1:8000/api/
+                  vendedor_id: 1
+                  resenas:
+                  - http://127.0.0.1:8000/api/
+                  precio_con_descuento: '100.00'
+                  rating_promedio: '100.00'
+                  disponible: true
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Producto'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  url: http://127.0.0.1:8000/api/
+                  sku: ejemplo
+                  nombre: ejemplo
+                  descripcion: ejemplo
+                  marca: ejemplo
+                  categoria:
+                    id: 1
+                    nombre: ejemplo
+                    slug: ejemplo
+                    descripcion: ejemplo
+                    imagen: ejemplo
+                  categoria_id: 1
+                  precio: '100.00'
+                  stock: 1
+                  imagenes:
+                  - url: http://127.0.0.1:8000/api/
+                    descripcion: ejemplo
+                  especificaciones: ejemplo
+                  descuento: '100.00'
+                  fecha_creacion: '2026-11-26T10:00:00-05:00'
+                  vendedor: http://127.0.0.1:8000/api/
+                  vendedor_id: 1
+                  resenas:
+                  - http://127.0.0.1:8000/api/
+                  precio_con_descuento: '100.00'
+                  rating_promedio: '100.00'
+                  disponible: true
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Producto'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    url: http://127.0.0.1:8000/api/
+                    sku: ejemplo
+                    nombre: ejemplo
+                    descripcion: ejemplo
+                    marca: ejemplo
+                    categoria:
+                      id: 1
+                      nombre: ejemplo
+                      slug: ejemplo
+                      descripcion: ejemplo
+                      imagen: ejemplo
+                    categoria_id: 1
+                    precio: '100.00'
+                    stock: 1
+                    imagenes:
+                    - url: http://127.0.0.1:8000/api/
+                      descripcion: ejemplo
+                    especificaciones: ejemplo
+                    descuento: '100.00'
+                    fecha_creacion: '2026-11-26T10:00:00-05:00'
+                    vendedor: http://127.0.0.1:8000/api/
+                    vendedor_id: 1
+                    resenas:
+                    - http://127.0.0.1:8000/api/
+                    precio_con_descuento: '100.00'
+                    rating_promedio: '100.00'
+                    disponible: true
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+    patch:
+      operationId: productos_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este producto.
+        required: true
+      tags:
+      - E-commerce · Productos
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedProducto'
+            examples:
+              Producto:
+                value:
+                  sku: DEMO-NEW
+                  nombre: Dell Inspiron
+                  descripcion: Laptop de trabajo
+                  marca: Dell
+                  categoria_id: 1
+                  vendedor_id: 1
+                  precio: '2500.00'
+                  stock: 10
+                  descuento: '10.00'
+                  especificaciones:
+                    RAM: 16 GB
+                  imagenes: []
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedProducto'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  url: http://127.0.0.1:8000/api/
+                  sku: ejemplo
+                  nombre: ejemplo
+                  descripcion: ejemplo
+                  marca: ejemplo
+                  categoria:
+                    id: 1
+                    nombre: ejemplo
+                    slug: ejemplo
+                    descripcion: ejemplo
+                    imagen: ejemplo
+                  categoria_id: 1
+                  precio: '100.00'
+                  stock: 1
+                  imagenes:
+                  - url: http://127.0.0.1:8000/api/
+                    descripcion: ejemplo
+                  especificaciones: ejemplo
+                  descuento: '100.00'
+                  fecha_creacion: '2026-11-26T10:00:00-05:00'
+                  vendedor: http://127.0.0.1:8000/api/
+                  vendedor_id: 1
+                  resenas:
+                  - http://127.0.0.1:8000/api/
+                  precio_con_descuento: '100.00'
+                  rating_promedio: '100.00'
+                  disponible: true
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedProducto'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  url: http://127.0.0.1:8000/api/
+                  sku: ejemplo
+                  nombre: ejemplo
+                  descripcion: ejemplo
+                  marca: ejemplo
+                  categoria:
+                    id: 1
+                    nombre: ejemplo
+                    slug: ejemplo
+                    descripcion: ejemplo
+                    imagen: ejemplo
+                  categoria_id: 1
+                  precio: '100.00'
+                  stock: 1
+                  imagenes:
+                  - url: http://127.0.0.1:8000/api/
+                    descripcion: ejemplo
+                  especificaciones: ejemplo
+                  descuento: '100.00'
+                  fecha_creacion: '2026-11-26T10:00:00-05:00'
+                  vendedor: http://127.0.0.1:8000/api/
+                  vendedor_id: 1
+                  resenas:
+                  - http://127.0.0.1:8000/api/
+                  precio_con_descuento: '100.00'
+                  rating_promedio: '100.00'
+                  disponible: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Producto'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    url: http://127.0.0.1:8000/api/
+                    sku: ejemplo
+                    nombre: ejemplo
+                    descripcion: ejemplo
+                    marca: ejemplo
+                    categoria:
+                      id: 1
+                      nombre: ejemplo
+                      slug: ejemplo
+                      descripcion: ejemplo
+                      imagen: ejemplo
+                    categoria_id: 1
+                    precio: '100.00'
+                    stock: 1
+                    imagenes:
+                    - url: http://127.0.0.1:8000/api/
+                      descripcion: ejemplo
+                    especificaciones: ejemplo
+                    descuento: '100.00'
+                    fecha_creacion: '2026-11-26T10:00:00-05:00'
+                    vendedor: http://127.0.0.1:8000/api/
+                    vendedor_id: 1
+                    resenas:
+                    - http://127.0.0.1:8000/api/
+                    precio_con_descuento: '100.00'
+                    rating_promedio: '100.00'
+                    disponible: true
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+    delete:
+      operationId: productos_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este producto.
+        required: true
+      tags:
+      - E-commerce · Productos
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/productos/{id}/resenas/:
+    get:
+      operationId: productos_resenas_list
+      parameters:
+      - in: query
+        name: categoria
+        schema:
+          type: string
+      - in: query
+        name: disponible
+        schema:
+          type: boolean
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este producto.
+        required: true
+      - in: query
+        name: marca
+        schema:
+          type: string
+      - name: ordering
+        required: false
+        in: query
+        description: Qué campo usar para ordenar los resultados.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - in: query
+        name: precio_max
+        schema:
+          type: number
+      - in: query
+        name: precio_min
+        schema:
+          type: number
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - E-commerce · Productos
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedResenaList'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    count: 123
+                    next: http://api.example.org/accounts/?page=4
+                    previous: http://api.example.org/accounts/?page=2
+                    results:
+                    - id: 1
+                      usuario: 1
+                      producto: 1
+                      calificacion: 1
+                      titulo: ejemplo
+                      comentario: ejemplo
+                      fecha_creacion: '2026-11-26T10:00:00-05:00'
+                      es_compra_verificada: true
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/productos/{id}/reseñas/:
+    get:
+      operationId: productos_reseñas_list
+      parameters:
+      - in: query
+        name: categoria
+        schema:
+          type: string
+      - in: query
+        name: disponible
+        schema:
+          type: boolean
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      - in: query
+        name: marca
+        schema:
+          type: string
+      - name: ordering
+        required: false
+        in: query
+        description: Qué campo usar para ordenar los resultados.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - in: query
+        name: precio_max
+        schema:
+          type: number
+      - in: query
+        name: precio_min
+        schema:
+          type: number
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - E-commerce · Productos
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedResenaList'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    count: 123
+                    next: http://api.example.org/accounts/?page=4
+                    previous: http://api.example.org/accounts/?page=2
+                    results:
+                    - id: 1
+                      usuario: 1
+                      producto: 1
+                      calificacion: 1
+                      titulo: ejemplo
+                      comentario: ejemplo
+                      fecha_creacion: '2026-11-26T10:00:00-05:00'
+                      es_compra_verificada: true
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/resenas/:
+    get:
+      operationId: resenas_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Qué campo usar para ordenar los resultados.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - E-commerce · Reseñas
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedResenaList'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    count: 123
+                    next: http://api.example.org/accounts/?page=4
+                    previous: http://api.example.org/accounts/?page=2
+                    results:
+                    - id: 1
+                      usuario: 1
+                      producto: 1
+                      calificacion: 1
+                      titulo: ejemplo
+                      comentario: ejemplo
+                      fecha_creacion: '2026-11-26T10:00:00-05:00'
+                      es_compra_verificada: true
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+    post:
+      operationId: resenas_create
+      tags:
+      - E-commerce · Reseñas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Resena'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  usuario: 1
+                  producto: 1
+                  calificacion: 1
+                  titulo: ejemplo
+                  comentario: ejemplo
+                  fecha_creacion: '2026-11-26T10:00:00-05:00'
+                  es_compra_verificada: true
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Resena'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  usuario: 1
+                  producto: 1
+                  calificacion: 1
+                  titulo: ejemplo
+                  comentario: ejemplo
+                  fecha_creacion: '2026-11-26T10:00:00-05:00'
+                  es_compra_verificada: true
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Resena'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  usuario: 1
+                  producto: 1
+                  calificacion: 1
+                  titulo: ejemplo
+                  comentario: ejemplo
+                  fecha_creacion: '2026-11-26T10:00:00-05:00'
+                  es_compra_verificada: true
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Resena'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    usuario: 1
+                    producto: 1
+                    calificacion: 1
+                    titulo: ejemplo
+                    comentario: ejemplo
+                    fecha_creacion: '2026-11-26T10:00:00-05:00'
+                    es_compra_verificada: true
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/resenas/{id}/:
+    get:
+      operationId: resenas_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este resena.
+        required: true
+      tags:
+      - E-commerce · Reseñas
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Resena'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    usuario: 1
+                    producto: 1
+                    calificacion: 1
+                    titulo: ejemplo
+                    comentario: ejemplo
+                    fecha_creacion: '2026-11-26T10:00:00-05:00'
+                    es_compra_verificada: true
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+    delete:
+      operationId: resenas_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este resena.
+        required: true
+      tags:
+      - E-commerce · Reseñas
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/reservas/:
+    get:
+      operationId: reservas_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Qué campo usar para ordenar los resultados.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - Biblioteca · Docentes
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedReservaList'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    count: 123
+                    next: http://api.example.org/accounts/?page=4
+                    previous: http://api.example.org/accounts/?page=2
+                    results:
+                    - id: 1
+                      usuario: 1
+                      libro: 1
+                      fecha: '2026-11-26T10:00:00-05:00'
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+    post:
+      operationId: reservas_create
+      tags:
+      - Biblioteca · Docentes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Reserva'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  usuario: 1
+                  libro: 1
+                  fecha: '2026-11-26T10:00:00-05:00'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Reserva'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  usuario: 1
+                  libro: 1
+                  fecha: '2026-11-26T10:00:00-05:00'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Reserva'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  usuario: 1
+                  libro: 1
+                  fecha: '2026-11-26T10:00:00-05:00'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reserva'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    usuario: 1
+                    libro: 1
+                    fecha: '2026-11-26T10:00:00-05:00'
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/reseñas/:
+    get:
+      operationId: reseñas_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Qué campo usar para ordenar los resultados.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - E-commerce · Reseñas
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedResenaList'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    count: 123
+                    next: http://api.example.org/accounts/?page=4
+                    previous: http://api.example.org/accounts/?page=2
+                    results:
+                    - id: 1
+                      usuario: 1
+                      producto: 1
+                      calificacion: 1
+                      titulo: ejemplo
+                      comentario: ejemplo
+                      fecha_creacion: '2026-11-26T10:00:00-05:00'
+                      es_compra_verificada: true
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+    post:
+      operationId: reseñas_create
+      tags:
+      - E-commerce · Reseñas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Resena'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  usuario: 1
+                  producto: 1
+                  calificacion: 1
+                  titulo: ejemplo
+                  comentario: ejemplo
+                  fecha_creacion: '2026-11-26T10:00:00-05:00'
+                  es_compra_verificada: true
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Resena'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  usuario: 1
+                  producto: 1
+                  calificacion: 1
+                  titulo: ejemplo
+                  comentario: ejemplo
+                  fecha_creacion: '2026-11-26T10:00:00-05:00'
+                  es_compra_verificada: true
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Resena'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  usuario: 1
+                  producto: 1
+                  calificacion: 1
+                  titulo: ejemplo
+                  comentario: ejemplo
+                  fecha_creacion: '2026-11-26T10:00:00-05:00'
+                  es_compra_verificada: true
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Resena'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    usuario: 1
+                    producto: 1
+                    calificacion: 1
+                    titulo: ejemplo
+                    comentario: ejemplo
+                    fecha_creacion: '2026-11-26T10:00:00-05:00'
+                    es_compra_verificada: true
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/reseñas/{id}/:
+    get:
+      operationId: reseñas_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - E-commerce · Reseñas
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Resena'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    usuario: 1
+                    producto: 1
+                    calificacion: 1
+                    titulo: ejemplo
+                    comentario: ejemplo
+                    fecha_creacion: '2026-11-26T10:00:00-05:00'
+                    es_compra_verificada: true
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+    delete:
+      operationId: reseñas_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - E-commerce · Reseñas
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/solicitudes-adquisicion/:
+    get:
+      operationId: solicitudes_adquisicion_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Qué campo usar para ordenar los resultados.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - Biblioteca · Docentes
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSolicitudList'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    count: 123
+                    next: http://api.example.org/accounts/?page=4
+                    previous: http://api.example.org/accounts/?page=2
+                    results:
+                    - id: 1
+                      usuario: 1
+                      titulo: ejemplo
+                      justificacion: ejemplo
+                      fecha: '2026-11-26T10:00:00-05:00'
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+    post:
+      operationId: solicitudes_adquisicion_create
+      tags:
+      - Biblioteca · Docentes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Solicitud'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  usuario: 1
+                  titulo: ejemplo
+                  justificacion: ejemplo
+                  fecha: '2026-11-26T10:00:00-05:00'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Solicitud'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  usuario: 1
+                  titulo: ejemplo
+                  justificacion: ejemplo
+                  fecha: '2026-11-26T10:00:00-05:00'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Solicitud'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  id: 1
+                  usuario: 1
+                  titulo: ejemplo
+                  justificacion: ejemplo
+                  fecha: '2026-11-26T10:00:00-05:00'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Solicitud'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    usuario: 1
+                    titulo: ejemplo
+                    justificacion: ejemplo
+                    fecha: '2026-11-26T10:00:00-05:00'
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/token/:
+    post:
+      operationId: token_create
+      tags:
+      - Autenticación
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthToken'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  username: ejemplo
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AuthToken'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  username: ejemplo
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AuthToken'
+            examples:
+              Estructura:
+                summary: Ejemplo ilustrativo; sustituir IDs y valores
+                value:
+                  username: ejemplo
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    expires_at: '2026-11-26T10:00:00-05:00'
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/usuarios/:
+    get:
+      operationId: usuarios_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Qué campo usar para ordenar los resultados.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - Biblioteca · Usuarios
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPrivatePerfilList'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    count: 123
+                    next: http://api.example.org/accounts/?page=4
+                    previous: http://api.example.org/accounts/?page=2
+                    results:
+                    - id: 1
+                      nombre: ejemplo
+                      tipo: null
+                      carrera: ejemplo
+                      email: ejemplo
+                      telefono: ejemplo
+                      historial:
+                      - null
+                      prestamos_activos: 1
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/usuarios/{id}/:
+    get:
+      operationId: usuarios_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este perfil.
+        required: true
+      tags:
+      - Biblioteca · Usuarios
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PrivatePerfil'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    nombre: ejemplo
+                    tipo: estudiante
+                    carrera: ejemplo
+                    email: ejemplo
+                    telefono: ejemplo
+                    historial:
+                    - id: 1
+                      usuario: 1
+                      libro: 1
+                      fecha_prestamo: '2026-12-20'
+                      fecha_devolucion: '2026-12-20'
+                      devuelto_el: '2026-12-20'
+                      estado: ejemplo
+                      dias_restantes: 1
+                      multa: '100.00'
+                    prestamos_activos: 1
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/usuarios/perfil/:
+    get:
+      operationId: usuarios_perfil_retrieve
+      tags:
+      - Biblioteca · Usuarios
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PrivatePerfil'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    nombre: ejemplo
+                    tipo: estudiante
+                    carrera: ejemplo
+                    email: ejemplo
+                    telefono: ejemplo
+                    historial:
+                    - id: 1
+                      usuario: 1
+                      libro: 1
+                      fecha_prestamo: '2026-12-20'
+                      fecha_devolucion: '2026-12-20'
+                      devuelto_el: '2026-12-20'
+                      estado: ejemplo
+                      dias_restantes: 1
+                      multa: '100.00'
+                    prestamos_activos: 1
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/vendedores/:
+    get:
+      operationId: vendedores_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Qué campo usar para ordenar los resultados.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - E-commerce · Vendedores
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedVendedorList'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    count: 123
+                    next: http://api.example.org/accounts/?page=4
+                    previous: http://api.example.org/accounts/?page=2
+                    results:
+                    - id: 1
+                      nombre: ejemplo
+                      activo: true
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+  /api/vendedores/{id}/:
+    get:
+      operationId: vendedores_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este vendedor.
+        required: true
+      tags:
+      - E-commerce · Vendedores
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vendedor'
+              examples:
+                Estructura:
+                  summary: Ejemplo ilustrativo; sustituir IDs y valores
+                  value:
+                    id: 1
+                    nombre: ejemplo
+                    activo: true
+          description: ''
+        '400':
+          description: Validación de entrada o regla de negocio.
+        '401':
+          description: Token ausente, inválido o expirado en recurso privado.
+        '403':
+          description: Permiso insuficiente o CSRF.
+        '404':
+          description: Recurso inexistente o ajeno.
+        '429':
+          description: Límite alcanzado; consulte Retry-After.
+components:
+  schemas:
+    AuthToken:
+      type: object
+      properties:
+        username:
+          type: string
+          writeOnly: true
+          title: Nombre de usuario
+        password:
+          type: string
+          writeOnly: true
+          title: Contraseña
+        token:
+          type: string
+          readOnly: true
+      required:
+      - password
+      - token
+      - username
+    Autor:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nombre:
+          type: string
+          maxLength: 180
+        nacionalidad:
+          type: string
+          maxLength: 80
+        biografia:
+          type: string
+      required:
+      - id
+      - nacionalidad
+      - nombre
+    Carrito:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        usuario:
+          type: integer
+          readOnly: true
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Item'
+          readOnly: true
+        cupon:
+          type: integer
+          readOnly: true
+          nullable: true
+        subtotal:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          readOnly: true
+        impuestos:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          readOnly: true
+        total:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          readOnly: true
+        total_con_descuento:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          readOnly: true
+        cantidad_items:
+          type: integer
+          readOnly: true
+      required:
+      - cantidad_items
+      - cupon
+      - id
+      - impuestos
+      - items
+      - subtotal
+      - total
+      - total_con_descuento
+      - usuario
+    CartInput:
+      type: object
+      properties:
+        producto:
+          type: integer
+        cantidad:
+          type: integer
+          minimum: 1
+          default: 1
+      required:
+      - producto
+    Categoria:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nombre:
+          type: string
+          maxLength: 80
+        slug:
+          type: string
+          maxLength: 50
+          pattern: ^[-a-zA-Z0-9_]+$
+      required:
+      - id
+      - nombre
+      - slug
+    CategoriaProducto:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nombre:
+          type: string
+          maxLength: 80
+        slug:
+          type: string
+          maxLength: 50
+          pattern: ^[-a-zA-Z0-9_]+$
+        descripcion:
+          type: string
+        imagen:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+      required:
+      - id
+      - nombre
+      - slug
+    Checkout:
+      type: object
+      properties:
+        direccion_envio:
+          type: string
+          maxLength: 300
+        metodo_pago:
+          $ref: '#/components/schemas/CheckoutMetodoPagoEnum'
+        idempotency_key:
+          type: string
+          description: UUID único por intento de compra. Reutilizarlo en reintentos
+            idénticos.
+          maxLength: 80
+      required:
+      - direccion_envio
+      - idempotency_key
+      - metodo_pago
+    CheckoutMetodoPagoEnum:
+      enum:
+      - simulado
+      - transferencia
+      type: string
+      description: |-
+        * `simulado` - simulado
+        * `transferencia` - transferencia
+    CouponInput:
+      type: object
+      properties:
+        codigo:
+          type: string
+      required:
+      - codigo
+    Detalle:
+      type: object
+      properties:
+        producto:
+          type: integer
+        vendedor:
+          type: integer
+        nombre:
+          type: string
+          maxLength: 180
+        sku:
+          type: string
+          maxLength: 50
+        precio_unitario:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        cantidad:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+      required:
+      - cantidad
+      - nombre
+      - precio_unitario
+      - producto
+      - sku
+      - vendedor
+    EstadoEstadoEnum:
+      enum:
+      - pagada
+      - enviada
+      - entregada
+      type: string
+      description: |-
+        * `pagada` - pagada
+        * `enviada` - enviada
+        * `entregada` - entregada
+    Imagen:
+      type: object
+      properties:
+        url:
+          type: string
+          format: uri
+          maxLength: 200
+        descripcion:
+          type: string
+          maxLength: 180
+      required:
+      - url
+    Item:
+      type: object
+      properties:
+        producto:
+          type: integer
+        nombre:
+          type: string
+          readOnly: true
+        cantidad:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+        precio_unitario:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          readOnly: true
+      required:
+      - cantidad
+      - nombre
+      - precio_unitario
+      - producto
+    Libro:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        url:
+          type: string
+          format: uri
+          readOnly: true
+        isbn:
+          type: string
+          maxLength: 13
+        titulo:
+          type: string
+          maxLength: 200
+        autor:
+          allOf:
+          - $ref: '#/components/schemas/Autor'
+          readOnly: true
+        autor_id:
+          type: integer
+          writeOnly: true
+        editorial:
+          type: string
+          maxLength: 100
+        anio:
+          type: integer
+          maximum: 2100
+          minimum: 1000
+        categoria:
+          allOf:
+          - $ref: '#/components/schemas/Categoria'
+          readOnly: true
+        categoria_id:
+          type: integer
+          writeOnly: true
+        stock:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        estante:
+          type: string
+          maxLength: 30
+        piso:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        disponible:
+          type: boolean
+          readOnly: true
+      required:
+      - anio
+      - autor
+      - autor_id
+      - categoria
+      - categoria_id
+      - disponible
+      - editorial
+      - estante
+      - id
+      - isbn
+      - titulo
+      - url
+    Orden:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        usuario:
+          type: integer
+          readOnly: true
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Detalle'
+          readOnly: true
+        direccion_envio:
+          type: string
+          readOnly: true
+        metodo_pago:
+          allOf:
+          - $ref: '#/components/schemas/OrdenMetodoPagoEnum'
+          readOnly: true
+        estado:
+          allOf:
+          - $ref: '#/components/schemas/OrdenEstadoEnum'
+          readOnly: true
+        subtotal:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          readOnly: true
+        impuestos:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          readOnly: true
+        descuento_cupon:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          readOnly: true
+        total:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        numero_seguimiento:
+          type: string
+          readOnly: true
+        tiempo_estimado_entrega:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+      required:
+      - descuento_cupon
+      - direccion_envio
+      - estado
+      - fecha_creacion
+      - id
+      - impuestos
+      - items
+      - metodo_pago
+      - numero_seguimiento
+      - subtotal
+      - tiempo_estimado_entrega
+      - total
+      - usuario
+    OrdenEstadoEnum:
+      enum:
+      - pendiente
+      - pagada
+      - enviada
+      - entregada
+      - cancelada
+      type: string
+      description: |-
+        * `pendiente` - Pendiente
+        * `pagada` - Pagada
+        * `enviada` - Enviada
+        * `entregada` - Entregada
+        * `cancelada` - Cancelada
+    OrdenMetodoPagoEnum:
+      enum:
+      - simulado
+      - transferencia
+      type: string
+      description: |-
+        * `simulado` - Simulado
+        * `transferencia` - Transferencia (sin cobro)
+    PaginatedAutorList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Autor'
+    PaginatedCarritoList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Carrito'
+    PaginatedCategoriaList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Categoria'
+    PaginatedCategoriaProductoList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/CategoriaProducto'
+    PaginatedLibroList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Libro'
+    PaginatedOrdenList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Orden'
+    PaginatedPrestamoList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Prestamo'
+    PaginatedPrivatePerfilList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/PrivatePerfil'
+    PaginatedProductoList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Producto'
+    PaginatedResenaList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Resena'
+    PaginatedReservaList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Reserva'
+    PaginatedSolicitudList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Solicitud'
+    PaginatedVendedorList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Vendedor'
+    PatchedAutor:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nombre:
+          type: string
+          maxLength: 180
+        nacionalidad:
+          type: string
+          maxLength: 80
+        biografia:
+          type: string
+    PatchedCategoria:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nombre:
+          type: string
+          maxLength: 80
+        slug:
+          type: string
+          maxLength: 50
+          pattern: ^[-a-zA-Z0-9_]+$
+    PatchedEstado:
+      type: object
+      properties:
+        estado:
+          $ref: '#/components/schemas/EstadoEstadoEnum'
+    PatchedLibro:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        url:
+          type: string
+          format: uri
+          readOnly: true
+        isbn:
+          type: string
+          maxLength: 13
+        titulo:
+          type: string
+          maxLength: 200
+        autor:
+          allOf:
+          - $ref: '#/components/schemas/Autor'
+          readOnly: true
+        autor_id:
+          type: integer
+          writeOnly: true
+        editorial:
+          type: string
+          maxLength: 100
+        anio:
+          type: integer
+          maximum: 2100
+          minimum: 1000
+        categoria:
+          allOf:
+          - $ref: '#/components/schemas/Categoria'
+          readOnly: true
+        categoria_id:
+          type: integer
+          writeOnly: true
+        stock:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        estante:
+          type: string
+          maxLength: 30
+        piso:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        disponible:
+          type: boolean
+          readOnly: true
+    PatchedProducto:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        url:
+          type: string
+          format: uri
+          readOnly: true
+        sku:
+          type: string
+          maxLength: 50
+        nombre:
+          type: string
+          maxLength: 180
+        descripcion:
+          type: string
+        marca:
+          type: string
+          maxLength: 80
+        categoria:
+          allOf:
+          - $ref: '#/components/schemas/CategoriaProducto'
+          readOnly: true
+        categoria_id:
+          type: integer
+          writeOnly: true
+        precio:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        stock:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        imagenes:
+          type: array
+          items:
+            $ref: '#/components/schemas/Imagen'
+        especificaciones: {}
+        descuento:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        vendedor:
+          type: string
+          format: uri
+          readOnly: true
+        vendedor_id:
+          type: integer
+          writeOnly: true
+        resenas:
+          type: array
+          items:
+            type: string
+            format: uri
+          readOnly: true
+        precio_con_descuento:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          readOnly: true
+        rating_promedio:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,2}(?:\.\d{0,2})?$
+          readOnly: true
+          default: '0.00'
+        disponible:
+          type: boolean
+          readOnly: true
+    Prestamo:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        usuario:
+          type: integer
+        libro:
+          type: integer
+        fecha_prestamo:
+          type: string
+          format: date
+        fecha_devolucion:
+          type: string
+          format: date
+        devuelto_el:
+          type: string
+          format: date
+          readOnly: true
+          nullable: true
+        estado:
+          type: string
+          readOnly: true
+        dias_restantes:
+          type: integer
+          readOnly: true
+        multa:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          readOnly: true
+      required:
+      - devuelto_el
+      - dias_restantes
+      - estado
+      - fecha_devolucion
+      - id
+      - libro
+      - multa
+      - usuario
+    PrivatePerfil:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nombre:
+          type: string
+          readOnly: true
+        tipo:
+          $ref: '#/components/schemas/TipoEnum'
+        carrera:
+          type: string
+          maxLength: 100
+        email:
+          type: string
+          format: email
+          readOnly: true
+        telefono:
+          type: string
+          maxLength: 20
+        historial:
+          type: array
+          items:
+            $ref: '#/components/schemas/Prestamo'
+          readOnly: true
+        prestamos_activos:
+          type: integer
+          readOnly: true
+      required:
+      - email
+      - historial
+      - id
+      - nombre
+      - prestamos_activos
+    Producto:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        url:
+          type: string
+          format: uri
+          readOnly: true
+        sku:
+          type: string
+          maxLength: 50
+        nombre:
+          type: string
+          maxLength: 180
+        descripcion:
+          type: string
+        marca:
+          type: string
+          maxLength: 80
+        categoria:
+          allOf:
+          - $ref: '#/components/schemas/CategoriaProducto'
+          readOnly: true
+        categoria_id:
+          type: integer
+          writeOnly: true
+        precio:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        stock:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        imagenes:
+          type: array
+          items:
+            $ref: '#/components/schemas/Imagen'
+        especificaciones: {}
+        descuento:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        vendedor:
+          type: string
+          format: uri
+          readOnly: true
+        vendedor_id:
+          type: integer
+          writeOnly: true
+        resenas:
+          type: array
+          items:
+            type: string
+            format: uri
+          readOnly: true
+        precio_con_descuento:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          readOnly: true
+        rating_promedio:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,2}(?:\.\d{0,2})?$
+          readOnly: true
+          default: '0.00'
+        disponible:
+          type: boolean
+          readOnly: true
+      required:
+      - categoria
+      - categoria_id
+      - descripcion
+      - disponible
+      - fecha_creacion
+      - id
+      - marca
+      - nombre
+      - precio
+      - precio_con_descuento
+      - rating_promedio
+      - resenas
+      - sku
+      - url
+      - vendedor
+    Resena:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        usuario:
+          type: integer
+          readOnly: true
+        producto:
+          type: integer
+        calificacion:
+          type: integer
+          maximum: 5
+          minimum: 1
+        titulo:
+          type: string
+          maxLength: 160
+        comentario:
+          type: string
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        es_compra_verificada:
+          type: boolean
+          readOnly: true
+      required:
+      - calificacion
+      - comentario
+      - es_compra_verificada
+      - fecha_creacion
+      - id
+      - producto
+      - titulo
+      - usuario
+    Reserva:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        usuario:
+          type: integer
+          readOnly: true
+        libro:
+          type: integer
+        fecha:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - fecha
+      - id
+      - libro
+      - usuario
+    Solicitud:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        usuario:
+          type: integer
+          readOnly: true
+        titulo:
+          type: string
+          maxLength: 200
+        justificacion:
+          type: string
+        fecha:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - fecha
+      - id
+      - justificacion
+      - titulo
+      - usuario
+    TipoEnum:
+      enum:
+      - estudiante
+      - docente
+      - investigador
+      - bibliotecario
+      - externo
+      type: string
+      description: |-
+        * `estudiante` - Estudiante
+        * `docente` - Docente
+        * `investigador` - Investigador
+        * `bibliotecario` - Bibliotecario
+        * `externo` - Externo
+    TokenResponse:
+      type: object
+      properties:
+        token:
+          type: string
+        expires_at:
+          type: string
+          format: date-time
+      required:
+      - expires_at
+      - token
+    Vendedor:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nombre:
+          type: string
+          maxLength: 120
+        activo:
+          type: boolean
+      required:
+      - id
+      - nombre
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid
+    tokenAuth:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: 'Ingrese: Token <token>. Expira en 24 horas por defecto.'

@@ -1,0 +1,8 @@
+Django==5.2.19
+djangorestframework==3.18.3
+django-filter==26.2
+drf-spectacular==0.30.0
+drf-spectacular-sidecar==2026.10.1
+django-cors-headers==4.9.0
+Faker==40.63.0
+coverage==7.17.5

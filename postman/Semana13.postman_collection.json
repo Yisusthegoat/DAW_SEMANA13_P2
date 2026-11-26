@@ -1,0 +1,1229 @@
+{
+  "info": {
+    "name": "UNCP · Semana 13 · Biblioteca y TecnoMarket",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Colección manual. No contiene secretos ni scripts de tests. Elegir rol, obtener token y pegarlo en la variable token. No ejecutar toda la colección en lote: contiene operaciones que modifican datos y requieren roles distintos."
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "Authorization",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "Token {{token}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "username",
+      "value": ""
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "libro_id",
+      "value": "1"
+    },
+    {
+      "key": "producto_id",
+      "value": "1"
+    },
+    {
+      "key": "usuario_id",
+      "value": ""
+    },
+    {
+      "key": "prestamo_id",
+      "value": ""
+    },
+    {
+      "key": "orden_id",
+      "value": ""
+    },
+    {
+      "key": "resena_id",
+      "value": ""
+    },
+    {
+      "key": "idempotency_key",
+      "value": "postman-compra-001"
+    }
+  ],
+  "item": [
+    {
+      "name": "Autenticación",
+      "item": [
+        {
+          "name": "Obtener token (copiar a variable token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/token/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Índice de la API",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Esquema OpenAPI",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/schema/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Libros",
+      "item": [
+        {
+          "name": "Listar catálogo público",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/libros/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Detalle con autor y HATEOAS",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/libros/{{libro_id}}/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear (admin/bibliotecario, ISBN nuevo)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/libros/",
+            "description": "Resultado esperado: HTTP 201. Sustituir IDs y datos locales antes de ejecutar.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isbn\": \"9780001234567\",\n  \"titulo\": \"Diseño de APIs REST\",\n  \"autor_id\": 1,\n  \"editorial\": \"UNCP\",\n  \"anio\": 2026,\n  \"categoria_id\": 1,\n  \"stock\": 8,\n  \"estante\": \"D-01\",\n  \"piso\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar parcialmente",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/libros/{{libro_id}}/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Diseño avanzado de APIs\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar completo",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/libros/{{libro_id}}/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isbn\": \"9780001234567\",\n  \"titulo\": \"Diseño de APIs REST\",\n  \"autor_id\": 1,\n  \"editorial\": \"UNCP\",\n  \"anio\": 2026,\n  \"categoria_id\": 1,\n  \"stock\": 8,\n  \"estante\": \"D-01\",\n  \"piso\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar libro sin historial (admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/api/libros/{{libro_id}}/",
+            "description": "Resultado esperado: HTTP 204. Sustituir IDs y datos locales antes de ejecutar."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Biblioteca",
+      "item": [
+        {
+          "name": "Autores",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/autores/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Categorías",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/categorias-biblioteca/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reservas propias (docente)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/reservas/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar."
+          },
+          "response": []
+        },
+        {
+          "name": "Reservar (docente)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/reservas/",
+            "description": "Resultado esperado: HTTP 201. Sustituir IDs y datos locales antes de ejecutar.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"libro\": \"{{libro_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Solicitudes propias",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/solicitudes-adquisicion/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar."
+          },
+          "response": []
+        },
+        {
+          "name": "Solicitar adquisición (docente)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/solicitudes-adquisicion/",
+            "description": "Resultado esperado: HTTP 201. Sustituir IDs y datos locales antes de ejecutar.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Sistemas distribuidos\",\n  \"justificacion\": \"Bibliografía de investigación\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Préstamos",
+      "item": [
+        {
+          "name": "Listar historial permitido",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/prestamos/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar."
+          },
+          "response": []
+        },
+        {
+          "name": "Detalle propio o admin",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/prestamos/{{prestamo_id}}/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar."
+          },
+          "response": []
+        },
+        {
+          "name": "Registrar (bibliotecario)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/prestamos/",
+            "description": "Resultado esperado: HTTP 201. Sustituir IDs y datos locales antes de ejecutar.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuario\": \"{{usuario_id}}\",\n  \"libro\": \"{{libro_id}}\",\n  \"fecha_devolucion\": \"2026-12-20\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Devolver una vez (bibliotecario)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/api/prestamos/{{prestamo_id}}/devolver/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar."
+          },
+          "response": []
+        },
+        {
+          "name": "Vencidos y multas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/prestamos/vencidos/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Usuarios",
+      "item": [
+        {
+          "name": "Listar (admin)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/usuarios/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar."
+          },
+          "response": []
+        },
+        {
+          "name": "Detalle propio o admin",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/usuarios/{{usuario_id}}/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar."
+          },
+          "response": []
+        },
+        {
+          "name": "Mi perfil",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/usuarios/perfil/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Productos",
+      "item": [
+        {
+          "name": "Catálogo público",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/productos/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Detalle con imágenes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/productos/{{producto_id}}/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear (vendedor; SKU nuevo)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/productos/",
+            "description": "Resultado esperado: HTTP 201. Sustituir IDs y datos locales antes de ejecutar.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sku\": \"POSTMAN-NUEVO-001\",\n  \"nombre\": \"Laptop de demostración\",\n  \"descripcion\": \"Equipo de estudio\",\n  \"marca\": \"Dell\",\n  \"categoria_id\": 1,\n  \"precio\": \"2500.00\",\n  \"stock\": 10,\n  \"descuento\": \"10.00\",\n  \"especificaciones\": {\n    \"RAM\": \"16 GB\"\n  },\n  \"imagenes\": [\n    {\n      \"url\": \"https://placehold.co/640x480?text=Laptop\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar producto propio",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/productos/{{producto_id}}/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stock\": 12\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar completo propio",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/productos/{{producto_id}}/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sku\": \"POSTMAN-NUEVO-001\",\n  \"nombre\": \"Laptop de demostración\",\n  \"descripcion\": \"Equipo de estudio\",\n  \"marca\": \"Dell\",\n  \"categoria_id\": 1,\n  \"precio\": \"2500.00\",\n  \"stock\": 10,\n  \"descuento\": \"10.00\",\n  \"especificaciones\": {\n    \"RAM\": \"16 GB\"\n  },\n  \"imagenes\": [\n    {\n      \"url\": \"https://placehold.co/640x480?text=Laptop\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar sin historial (admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/api/productos/{{producto_id}}/",
+            "description": "Resultado esperado: HTTP 204. Sustituir IDs y datos locales antes de ejecutar."
+          },
+          "response": []
+        },
+        {
+          "name": "Categorías",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/categorias-productos/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Vendedores",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/vendedores/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Carrito",
+      "item": [
+        {
+          "name": "Mi carrito",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/carrito/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar."
+          },
+          "response": []
+        },
+        {
+          "name": "Agregar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/carrito/agregar/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"producto\": \"{{producto_id}}\",\n  \"cantidad\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/carrito/actualizar/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"producto\": \"{{producto_id}}\",\n  \"cantidad\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/carrito/eliminar/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"producto\": \"{{producto_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cupon",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/carrito/cupon/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"BIENVENIDO10\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Vaciar",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/api/carrito/vaciar/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar."
+          },
+          "response": []
+        },
+        {
+          "name": "Checkout (clave nueva por compra)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/carrito/checkout/",
+            "description": "Resultado esperado: HTTP 201. Sustituir IDs y datos locales antes de ejecutar.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"direccion_envio\": \"Av. Real 123, Huancayo\",\n  \"metodo_pago\": \"simulado\",\n  \"idempotency_key\": \"{{idempotency_key}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reintento checkout (misma orden)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/carrito/checkout/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"direccion_envio\": \"Av. Real 123, Huancayo\",\n  \"metodo_pago\": \"simulado\",\n  \"idempotency_key\": \"{{idempotency_key}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Órdenes",
+      "item": [
+        {
+          "name": "Crear desde carrito",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/ordenes/",
+            "description": "Resultado esperado: HTTP 201. Sustituir IDs y datos locales antes de ejecutar.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"direccion_envio\": \"Av. Real 123, Huancayo\",\n  \"metodo_pago\": \"simulado\",\n  \"idempotency_key\": \"{{idempotency_key}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Mis órdenes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/ordenes/mis-ordenes/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar."
+          },
+          "response": []
+        },
+        {
+          "name": "Lista permitida",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/ordenes/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar."
+          },
+          "response": []
+        },
+        {
+          "name": "Detalle histórico",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/ordenes/{{orden_id}}/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar."
+          },
+          "response": []
+        },
+        {
+          "name": "Cambiar a pagada (admin/vendedor)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/ordenes/{{orden_id}}/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"pagada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cambiar a enviada (admin/vendedor)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/ordenes/{{orden_id}}/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"enviada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cambiar a entregada (admin/vendedor)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/ordenes/{{orden_id}}/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"entregada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cancelar pendiente propia",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/api/ordenes/{{orden_id}}/cancelar/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Reseñas",
+      "item": [
+        {
+          "name": "Lista pública ASCII",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/resenas/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Alias UTF-8",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/reseñas/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Por producto",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/productos/{{producto_id}}/resenas/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear compra verificada",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/resenas/",
+            "description": "Resultado esperado: HTTP 201. Sustituir IDs y datos locales antes de ejecutar.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"producto\": \"{{producto_id}}\",\n  \"calificacion\": 5,\n  \"titulo\": \"Buena compra\",\n  \"comentario\": \"Equipo útil para estudiar.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar propia o admin",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/api/resenas/{{resena_id}}/",
+            "description": "Resultado esperado: HTTP 204. Sustituir IDs y datos locales antes de ejecutar."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Permisos",
+      "item": [
+        {
+          "name": "401: carrito sin token",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/carrito/",
+            "description": "Resultado esperado: HTTP 401. Sustituir IDs y datos locales antes de ejecutar.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "403: listar usuarios con token estudiante",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/usuarios/",
+            "description": "Resultado esperado: HTTP 403. Sustituir IDs y datos locales antes de ejecutar."
+          },
+          "response": []
+        },
+        {
+          "name": "404: recurso inexistente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/libros/999999999/",
+            "description": "Resultado esperado: HTTP 404. Sustituir IDs y datos locales antes de ejecutar.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "400: cantidad inválida",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/carrito/agregar/",
+            "description": "Resultado esperado: HTTP 400. Sustituir IDs y datos locales antes de ejecutar.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"producto\": \"{{producto_id}}\",\n  \"cantidad\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Throttling",
+      "item": [
+        {
+          "name": "Biblioteca: repetir 21 veces en un minuto para 429",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/libros/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Productos: repetir hasta límite 60 por hora",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/productos/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Filtrado y paginación",
+      "item": [
+        {
+          "name": "Biblioteca por categoría, año y stock",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/libros/?categoria=ingenieria&anio__gte=2020&disponible=true",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Biblioteca búsqueda y orden",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/libros/?search=algoritmos&ordering=-anio",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Biblioteca página 2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/libros/?page=2",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Productos por precio y marca",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/productos/?marca=dell&precio_min=500&precio_max=2000",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Productos búsqueda",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/productos/?search=gaming&ordering=-precio",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Productos página 2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/productos/?page=2",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Productos agotados",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/productos/?disponible=false",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Préstamos limit/offset",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/prestamos/?limit=20&offset=0",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar."
+          },
+          "response": []
+        },
+        {
+          "name": "Órdenes limit/offset",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/ordenes/?limit=50&offset=0",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "CORS",
+      "item": [
+        {
+          "name": "Campus (ver Headers de respuesta)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "https://campus.uncp.edu.pe"
+              }
+            ],
+            "url": "{{base_url}}/api/libros/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TecnoMarket (ver Headers de respuesta)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "https://tecnomarket.pe"
+              }
+            ],
+            "url": "{{base_url}}/api/productos/",
+            "description": "Resultado esperado: HTTP 200. Sustituir IDs y datos locales antes de ejecutar.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
